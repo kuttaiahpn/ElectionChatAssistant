@@ -1,0 +1,33 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.env
+venv/
+env/
+.venv/
+
+# Dart/Flutter
+.dart_tool/
+.packages
+build/
+.flutter-plugins
+.flutter-plugins-dependencies
+
+# Firebase
+.firebase/
+firebase-debug.log
+
+# Generated Data
+data-agent/generated/*.json
+
+# Node.js
+node_modules/
+dist/
+.npm/
+
+# IDEs
+.idea/
+.vscode/
+*.swp
+*.swo

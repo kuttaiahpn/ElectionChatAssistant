@@ -1,0 +1,84 @@
+# Ideas & Design Decisions — Election Chat Assistant
+
+## Core Concept
+A **persona-driven, AI-powered election guide** that transforms the complex election
+process into a personalized, step-by-step journey. Instead of a generic FAQ bot,
+the assistant acts as a **personal election coach** that tracks your progress and
+proactively helps you prepare.
+
+## Key Differentiators
+
+### 1. Persona-Based Onboarding
+Not all voters are the same. A first-time 18-year-old voter has vastly different
+needs than a returning voter or an NRI voting from abroad.
+
+**Personas:**
+- 🗳️ **First-Time Voter** (18-25, never voted before) — needs hand-holding from
+  registration to the booth
+- 🔄 **Returning Voter** — knows basics, needs updates on what's changed, deadlines
+- 👷 **Election Worker** (polling officials, booth agents) — needs process checklists,
+  training material references
+- 🌏 **Overseas/NRI Voter** — needs postal ballot process, special timelines
+
+### 2. Dynamic Visual Timeline
+A **stepper/timeline widget** that shows the entire election journey with the user's
+current position highlighted. Milestones get ✅ as the user completes steps
+(verified through conversation with the AI agent).
+
+### 3. AI Agent with Function Calling
+The Gemini agent doesn't just answer questions — it **takes action**:
+- Updates your milestone status when you tell it you've registered
+- Pulls your specific document checklist based on your state
+- Gives deadline alerts based on your region's election schedule
+
+### 4. Region-Aware Content
+Election dates, phases, and requirements vary by state. The system serves
+**location-specific information** based on the user's state/district selection.
+
+## Technical Decisions
+
+### Why React (Vite) + Tailwind CSS (not Flutter)?
+- Faster iteration and broader browser compatibility
+- Huge ecosystem of ready-to-use hooks and components
+- Tailwind allows for extremely rapid, consistent styling
+- Better suited for a mobile-web "App" feel with Framer Motion
+- Firestore JS SDK is robust and easy to integrate with React hooks
+
+### Why Cloud Functions Python (not Node.js)?
+- Vertex AI SDK is Python-first
+- Type hinting aligns with hackathon rules (Python 3.11+ strict typing)
+- Better ecosystem for AI/ML integration
+
+### Why Firestore subcollections (not flat)?
+- `/users/{uid}/milestones` — real-time listener on just milestones without
+  pulling entire user doc
+- `/users/{uid}/conversations/{sid}/messages` — pagination and ordered queries
+  are natural
+- Security rules cascade cleanly with subcollection paths
+
+### Synthetic Data via Gemini (not Faker)
+- **More realistic**: LLM-generated FAQs, election phases, and checklists sound
+  natural and domain-accurate
+- **Hackathon bonus**: Demonstrates Gemini usage in data pipeline, not just chat
+- **Quality**: Faker generates random strings; Gemini generates contextually
+  accurate election content
+
+## MVP Scope (Hackathon Deliverable)
+
+| Feature | Priority | Status |
+|---------|----------|--------|
+| Persona selection onboarding | P0 | Planned |
+| Dynamic timeline dashboard | P0 | Planned |
+| Chat with Gemini agent | P0 | Planned |
+| Milestone auto-update via function call | P0 | Planned |
+| FAQ quick-access cards | P1 | Planned |
+| Multi-language support | P2 | Stretch |
+| Polling station map | P2 | Stretch |
+| Push notifications for deadlines | P3 | Future |
+
+## UX Principles
+1. **Mobile-first** — 80% of Indian voters will access on phone
+2. **Conversational** — prefer chat over forms
+3. **Visual progress** — timeline gives sense of accomplishment
+4. **Minimal friction** — anonymous auth first, Google sign-in optional
+5. **Accessible** — high contrast, large touch targets, screen reader ready

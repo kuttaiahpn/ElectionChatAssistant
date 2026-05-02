@@ -1,0 +1,48 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    
+    // Users: own data only
+    match /users/{userId} {
+      allow read, write: if request.auth != null && request.auth.uid == userId;
+      
+      // Milestones: read own, write via admin only
+      match /milestones/{milestoneId} {
+        allow read: if request.auth != null && request.auth.uid == userId;
+        allow write: if false; // Admin SDK bypasses rules
+      }
+      
+      // Conversations & messages: read own, write via admin only
+      match /conversations/{sessionId} {
+        allow read: if request.auth != null && request.auth.uid == userId;
+        allow write: if false;
+        
+        match /messages/{messageId} {
+          allow read: if request.auth != null && request.auth.uid == userId;
+          allow write: if false;
+        }
+      }
+    }
+    
+    // Public read-only collections
+    match /election_phases/{phaseId} {
+      allow read: if request.auth != null;
+      allow write: if false;
+    }
+    
+    match /faqs/{faqId} {
+      allow read: if request.auth != null;
+      allow write: if false;
+    }
+    
+    match /document_checklists/{checklistId} {
+      allow read: if request.auth != null;
+      allow write: if false;
+    }
+    
+    match /knowledge_base/{docId} {
+      allow read: if request.auth != null;
+      allow write: if false;
+    }
+  }
+}
