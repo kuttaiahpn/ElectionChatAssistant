@@ -3,17 +3,18 @@ import { getAuth, signInAnonymously, onAuthStateChanged } from "firebase/auth";
 import { getFirestore } from "firebase/firestore";
 import { getFunctions } from "firebase/functions";
 
-// Replace with your Firebase config when available
+// Firebase web config — these keys are safe to expose publicly.
+// Access is controlled by Firestore security rules and Auth authorized domains.
 const firebaseConfig = {
-  apiKey: "PLACEHOLDER_API_KEY",
-  authDomain: "election-assistant.firebaseapp.com",
-  projectId: "election-assistant",
-  storageBucket: "election-assistant.appspot.com",
-  messagingSenderId: "123456789",
-  appId: "1:123456789:web:abcdef123456"
+  apiKey: "AIzaSyCJP7F1wqBloDvt54u1bLxGOwcjMJrj0fc",
+  authDomain: "pwvirtualweek2.firebaseapp.com",
+  projectId: "pwvirtualweek2",
+  storageBucket: "pwvirtualweek2.firebasestorage.app",
+  messagingSenderId: "526916715199",
+  appId: "1:526916715199:web:706e83264ba634c1073c0a"
 };
 
 export const app = initializeApp(firebaseConfig);
 export const auth = getAuth(app);
-export const db = getFirestore(app);
-export const functions = getFunctions(app);
+export const db = getFirestore(app, "voteragent");
+export const functions = getFunctions(app, "us-central1");

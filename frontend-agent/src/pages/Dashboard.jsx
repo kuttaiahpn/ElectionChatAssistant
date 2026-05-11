@@ -8,16 +8,28 @@ import { MilestoneDetail } from "../components/timeline/MilestoneDetail"
 import { Button } from "../components/ui/Button"
 import { useAuth } from "../hooks/useAuth"
 import { useMilestones } from "../hooks/useFirestore"
+import { getUserProfile, PERSONA_LABELS } from "../services/firestoreService"
 
 export default function Dashboard() {
   const navigate = useNavigate();
   const { user, loading: authLoading } = useAuth();
   const { milestones, loading: milestonesLoading } = useMilestones(user?.uid);
   const [activeId, setActiveId] = React.useState(null);
+  const [personaLabel, setPersonaLabel] = React.useState("Voter");
 
   React.useEffect(() => {
     if (!authLoading && !user) navigate("/");
   }, [user, authLoading, navigate]);
+
+  // Fetch persona from Firestore profile
+  React.useEffect(() => {
+    if (!user?.uid) return;
+    getUserProfile(user.uid).then((profile) => {
+      if (profile?.persona) {
+        setPersonaLabel(PERSONA_LABELS[profile.persona] || profile.persona);
+      }
+    });
+  }, [user?.uid]);
 
   React.useEffect(() => {
     if (milestones.length > 0 && !activeId) {
@@ -35,7 +47,7 @@ export default function Dashboard() {
 
   return (
     <div className="min-h-screen bg-slate-50 flex flex-col">
-      <Header persona="First-Time Voter" progress={progress} />
+      <Header persona={personaLabel} progress={progress} />
       
       <Container className="flex-1 py-8 flex flex-col md:flex-row gap-8">
         <div className="md:w-1/3 w-full bg-white rounded-3xl p-6 shadow-sm border border-slate-100 h-fit">

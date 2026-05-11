@@ -43,9 +43,10 @@ export default function Chat() {
     setIsTyping(true);
 
     try {
-      // In a real implementation, this session ID would be maintained properly
+      // Maintain history for context
+      const history = messages.map(m => ({ role: m.role, content: m.content }));
       const sessionId = user.uid + "_session"; 
-      const response = await sendMessageToAgent(text, sessionId);
+      const response = await sendMessageToAgent(text, sessionId, user.uid, history);
       
       setMessages(prev => [...prev, {
         id: Date.now().toString(),
